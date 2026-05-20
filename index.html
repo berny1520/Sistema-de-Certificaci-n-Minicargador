@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Xtreme Mining PRO | Certificación Minicargador</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+</head>
+<body>
+  <header class="hero">
+    <div>
+      <p class="eyebrow">Xtreme Mining PRO</p>
+      <h1>Sistema de Certificación Minicargador</h1>
+      <p>Plan de trabajo, seguimiento, KPI, informe ejecutivo y certificado individual.</p>
+    </div>
+    <div class="badge">Operaciones / Gerencia</div>
+  </header>
+
+  <main class="layout">
+    <section class="card span-2">
+      <h2>Dashboard Ejecutivo</h2>
+      <div class="kpis">
+        <div class="kpi"><span id="kpiTotal">0</span><small>Operadores</small></div>
+        <div class="kpi"><span id="kpiAprobados">0%</span><small>Aprobados</small></div>
+        <div class="kpi"><span id="kpiProceso">0</span><small>En proceso</small></div>
+        <div class="kpi"><span id="kpiPendientes">0</span><small>Pendientes</small></div>
+      </div>
+      <canvas id="chartKpi" height="90"></canvas>
+    </section>
+
+    <section class="card">
+      <h2>Registrar / Actualizar Operador</h2>
+      <form id="formOperador">
+        <label>Operador
+          <select id="nombre" required></select>
+        </label>
+        <label>Turno
+          <select id="turno">
+            <option>1-2</option>
+            <option>3-4</option>
+          </select>
+        </label>
+        <label>Rol
+          <select id="rol">
+            <option>Titular</option>
+            <option>Stand By</option>
+            <option>Proceso Minicargador</option>
+          </select>
+        </label>
+        <label>Nota Teórica (%)
+          <input id="teoria" type="number" min="0" max="100" value="0"/>
+        </label>
+        <label>Nota Práctica (%)
+          <input id="practica" type="number" min="0" max="100" value="0"/>
+        </label>
+        <label>Estado
+          <select id="estado">
+            <option>En proceso</option>
+            <option>Acreditado</option>
+            <option>Pendiente</option>
+            <option>No acreditado</option>
+          </select>
+        </label>
+        <label>Observaciones / Brechas
+          <textarea id="observaciones" placeholder="Ingrese brechas, recomendaciones o hallazgos operacionales"></textarea>
+        </label>
+        <button type="submit">Guardar seguimiento</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Carta Gantt Operacional</h2>
+      <div class="gantt">
+        <div><b>25 May</b><span>Teoría / Inducción</span></div>
+        <div><b>26 May</b><span>Práctica Operacional</span></div>
+        <div><b>27 May</b><span>Seguimiento</span></div>
+        <div><b>28 May</b><span>Cierre Brechas</span></div>
+        <div><b>29 May</b><span>Certificación / Informe</span></div>
+      </div>
+    </section>
+
+    <section class="card span-2">
+      <div class="section-head">
+        <h2>Matriz de Seguimiento</h2>
+        <div>
+          <button onclick="generarInforme()">Generar Informe PDF</button>
+          <button onclick="exportarCSV()">Exportar CSV</button>
+          <button class="danger" onclick="resetData()">Reset</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table id="tabla">
+          <thead>
+            <tr>
+              <th>Turno</th><th>Operador</th><th>Rol</th><th>Teoría</th><th>Práctica</th><th>Promedio</th><th>Estado</th><th>Semáforo</th><th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card span-2">
+      <h2>Generación de Certificado</h2>
+      <p>Seleccione operador desde la matriz y presione <b>Certificado PDF</b>. El certificado se genera automáticamente con folio, fecha y resultado.</p>
+      <div class="certificate-preview">
+        <div>
+          <p class="eyebrow">Certificado de Competencia Operacional</p>
+          <h3>Operador de Minicargador</h3>
+          <p>Xtreme Mining PRO certifica que el operador ha cumplido el proceso teórico-práctico definido para operación segura de minicargador.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Sistema local HTML PRO | Datos guardados en el navegador | Compatible con GitHub Pages
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
